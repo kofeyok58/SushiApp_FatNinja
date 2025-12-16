@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="CounterButton">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:textColor">#E53935</item>
+        <item name="android:fontFamily">@font/science_gothic_light</item>
+    </style>
+
+</resources>
