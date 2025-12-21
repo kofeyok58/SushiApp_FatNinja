@@ -51,6 +51,7 @@ public class MainActivity extends AppCompatActivity implements CartManager.CartU
     private static final String CATEGORY_ROLLS = "rolls";
     private static final String CATEGORY_DRINKS = "drinks";
     private static final String CATEGORY_DESSERTS = "desserts";
+    private static final String CATEGORY_EXTRA = "extra";
 
     private String currentCategory = CATEGORY_ALL;
     private String currentSearchQuery = "";
@@ -160,6 +161,8 @@ public class MainActivity extends AppCompatActivity implements CartManager.CartU
                         currentCategory = CATEGORY_DRINKS;
                     } else if (checkedId == R.id.chipDesserts) {
                         currentCategory = CATEGORY_DESSERTS;
+                    } else if (checkedId == R.id.chipExtra) {
+                        currentCategory = CATEGORY_EXTRA;
                     }
 
                     applyFilters();
@@ -172,16 +175,10 @@ public class MainActivity extends AppCompatActivity implements CartManager.CartU
         btnCart.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Log.d("MAIN_ACTIVITY", "Кнопка корзины нажата");
-
                 try {
                     // Создаем Intent для перехода в CartActivity
                     Intent intent = new Intent(MainActivity.this, CartActivity.class);
                     startActivity(intent);
-
-                    Toast.makeText(MainActivity.this,
-                            "Переход в корзину",
-                            Toast.LENGTH_SHORT).show();
 
                 } catch (Exception e) {
                     Log.e("MAIN_ACTIVITY", "Ошибка: " + e.getMessage());
@@ -225,14 +222,9 @@ public class MainActivity extends AppCompatActivity implements CartManager.CartU
                             allProducts.clear();
                             allProducts.addAll(response.body());
 
-                            Log.d("API_TEST", "Загружено товаров: " + allProducts.size());
-
                             // Применяем фильтры в UI потоке
                             runOnUiThread(() -> {
                                 applyFilters();
-                                Toast.makeText(MainActivity.this,
-                                        "Загружено " + allProducts.size() + " товаров",
-                                        Toast.LENGTH_SHORT).show();
                             });
                         }
                     }
@@ -328,10 +320,7 @@ public class MainActivity extends AppCompatActivity implements CartManager.CartU
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        // Отписываемся от слушателя
         CartManager.getInstance().removeListener(this);
-
-        // Останавливаем пул потоков
         if (executorService != null && !executorService.isShutdown()) {
             executorService.shutdown();
         }

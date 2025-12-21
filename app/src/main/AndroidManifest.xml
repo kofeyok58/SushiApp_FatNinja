@@ -11,7 +11,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true">
 
-        <!-- 🔴 SPLASH ПЕРВЫЙ -->
+        <!--Загрузочный экран-->
         <activity
             android:name=".SplashActivity"
             android:theme="@style/Theme.SusiApp_FatNinja"
@@ -28,11 +28,13 @@
             android:theme="@style/Theme.SusiApp_FatNinja"
             android:exported="false" />
 
+        <!-- Экран товара -->
         <activity
             android:name=".ProductDetailActivity"
             android:theme="@style/Theme.SusiApp_FatNinja"
             android:exported="false"/>
 
+        <!-- Экран корзины -->
         <activity
             android:name=".CartActivity"
             android:theme="@style/Theme.SusiApp_FatNinja"

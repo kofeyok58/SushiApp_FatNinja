@@ -54,7 +54,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
                             .placeholder(R.drawable.placeholder)
                             .error(R.drawable.placeholder)
                             .centerCrop()
-                            .override(200, 200)) // Уменьшаем размер
+                            .override(200, 200))
                     .into(holder.imageProduct);
         }
 

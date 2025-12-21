@@ -104,9 +104,9 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.CartViewHolder
             btnDelete = itemView.findViewById(R.id.btnDelete);
         }
     }
-
     public void updateCartItems(List<CartItem> newItems) {
-        this.cartItems = newItems;
+        this.cartItems.clear();
+        this.cartItems.addAll(newItems);
         notifyDataSetChanged();
     }
 }

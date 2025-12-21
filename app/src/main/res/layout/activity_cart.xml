@@ -117,9 +117,9 @@
             android:layout_marginTop="8dp"
             android:text="Очистить корзину"
             android:textSize="16sp"
-            android:backgroundTint="@android:color/transparent"
+            android:backgroundTint="@android:color/white"
             android:textColor="#666666"
-            android:enabled="false" />
+            android:visibility="visible" />
     </LinearLayout>
 
     <!-- Сообщение о пустой корзине -->

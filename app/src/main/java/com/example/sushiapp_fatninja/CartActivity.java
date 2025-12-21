@@ -27,18 +27,9 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_cart);
 
-        Toast.makeText(this, "Корзина загружена", Toast.LENGTH_SHORT).show();
-
-        // Инициализация View
         initViews();
-
-        // Настройка RecyclerView
         setupRecyclerView();
-
-        // Настройка кнопок
         setupButtons();
-
-        // Обновление UI
         updateUI();
     }
 
@@ -48,7 +39,6 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
         textTotalAmount = findViewById(R.id.textTotalAmount);
         btnCheckout = findViewById(R.id.btnCheckout);
 
-        // Кнопка назад
         ImageButton btnBack = findViewById(R.id.btnBack);
         if (btnBack != null) {
             btnBack.setOnClickListener(v -> finish());
@@ -70,22 +60,23 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
                             "Заказ на " + totalPrice + " ₽ оформлен!",
                             Toast.LENGTH_LONG).show();
                     CartManager.getInstance().clearCart();
+                    adapter.updateCartItems(CartManager.getInstance().getCartItems());
                     updateUI();
                 }
             });
         }
 
-        // Кнопка очистки корзины
         Button btnClearCart = findViewById(R.id.btnClearCart);
         if (btnClearCart != null) {
             btnClearCart.setOnClickListener(v -> {
                 CartManager.getInstance().clearCart();
+                adapter.updateCartItems(CartManager.getInstance().getCartItems());
                 updateUI();
+
                 Toast.makeText(this, "Корзина очищена", Toast.LENGTH_SHORT).show();
             });
         }
 
-        // Кнопка "Перейти в меню" (при пустой корзине)
         Button btnGoToMenu = findViewById(R.id.btnGoToMenu);
         if (btnGoToMenu != null) {
             btnGoToMenu.setOnClickListener(v -> finish());
@@ -95,11 +86,10 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
     private void updateUI() {
         List<CartItem> cartItems = CartManager.getInstance().getCartItems();
         int totalPrice = CartManager.getInstance().getTotalPrice();
-        int totalItems = CartManager.getInstance().getTotalItems();
 
-        // Обновляем адаптер
+        // Уведомляем адаптер об изменениях
         if (adapter != null) {
-            adapter.updateCartItems(cartItems);
+            adapter.notifyDataSetChanged();
         }
 
         // Обновляем общую сумму
@@ -108,7 +98,9 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
         }
 
         // Проверяем, пуста ли корзина
-        if (cartItems.isEmpty()) {
+        boolean isEmpty = cartItems.isEmpty();
+
+        if (isEmpty) {
             // Показываем сообщение о пустой корзине
             if (layoutEmptyCart != null) {
                 layoutEmptyCart.setVisibility(View.VISIBLE);
@@ -118,6 +110,7 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
             }
             if (btnCheckout != null) {
                 btnCheckout.setEnabled(false);
+                btnCheckout.setText("ОФОРМИТЬ ЗАКАЗ");
             }
         } else {
             // Показываем список товаров
@@ -134,8 +127,6 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
         }
     }
 
-    // Реализация методов интерфейса CartAdapter.OnCartItemListener
-
     @Override
     public void onQuantityChanged(int position, int newQuantity) {
         CartManager.getInstance().updateQuantity(position, newQuantity);
@@ -145,14 +136,21 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
     @Override
     public void onItemDeleted(int position) {
         CartManager.getInstance().removeFromCart(position);
+
+        // Обновляем адаптер после удаления
+        adapter.updateCartItems(CartManager.getInstance().getCartItems());
         updateUI();
+
         Toast.makeText(this, "Товар удален из корзины", Toast.LENGTH_SHORT).show();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        // Обновляем UI при возвращении на экран
+        // Обновляем адаптер и UI при возвращении на экран
+        if (adapter != null) {
+            adapter.updateCartItems(CartManager.getInstance().getCartItems());
+        }
         updateUI();
     }
 }
